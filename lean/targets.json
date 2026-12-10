@@ -24,6 +24,30 @@
           "value": "本题考察拟单射性按阶数形成的层级是否在每个相邻阶之间都严格递降。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint m=2, both bounds on k, and inputs equal to one are included. Positive inputs and their iterates are unaffected by the arbitrary extension at zero.",
+        "correspondence": {
+          "conclusion": "For every allowed m the same witness satisfies the order m−1 predicate and the negation of order m. This fixes the affirmative answer to Question 17.",
+          "correspondence": "The four clauses account for the positive self-map, iteration, order predicate, positivity conventions and complete question. The decoded English and Chinese statements express the same mathematics.",
+          "definitions": "Definition 1 and equation (1), page 2, quantify each positive iterate up to the order. Mathlib function iteration f^[k] implements the k-fold composition.",
+          "hypotheses": "The outer order is at least two. The function preserves positivity, and each comparison uses positive a, b, n and iteration index k at most the chosen order.",
+          "reviewer": "site-review-cOWBflIhFsL1JxptKOn3wtR5YaYJhEKpUDxpCGuZnWA",
+          "scope": "The original open question is from Pongsriiam’s 2021 publication. The fixed TrureTuring result supplies the full affirmative solution. Questions 16 and 18–20 concern distinct problems.",
+          "source_statement": "Section 4, Question 17, page 11 asks whether each m≥2 admits a positive-integer self-map that is quasi-injective of order m−1 but fails order m."
+        },
+        "dependencies": "The relevant source is Definition 1, equation (1) and the convention after it, page 2, and Question 17, page 11. The target imports only Mathlib and the separate proof citation uses the fixed upstream theorem.",
+        "domains": "The original N means positive integers. Lean uses ℕ with explicit positive bounds and a positivity-preserving witness, realizing the same function domain and codomain.",
+        "evidence": {
+          "audit_sha256": "27720942577b40be0ab2e978fb3059e0c9f559b6493e0ef17b18135a69635038",
+          "owner_pull_request": 1,
+          "proposal_sha256": "12675beb3a6c616501a5a568dac07707d9d9edd1c182d383b421dc8aa0bced0b"
+        },
+        "nonvacuity": "Every m≥2 has a nonempty lower iteration interval containing one. Positive self-maps exist and the order conditions impose substantive assertions on one witness.",
+        "preparer": "site-publication-4d953a0c00ae8f624df1dc9d5c7446a7fbf0e2cf",
+        "reviewer": "site-review-cOWBflIhFsL1JxptKOn3wtR5YaYJhEKpUDxpCGuZnWA",
+        "source_sha256": "867cc08b610bd853864cd34945639addf0e223f6c069b8e1a7ecd79b0a5ddd43",
+        "target_digest": "c0b41e2e19b08735b6d423daf9860b5a71d8e6b9f5ec98067088e17885aa1799"
+      },
       "source": {
         "authors": [
           "Prapanpong Pongsriiam"
@@ -34,7 +58,7 @@
         "revision": "4d953a0c00ae8f624df1dc9d5c7446a7fbf0e2cf",
         "sha256": "867cc08b610bd853864cd34945639addf0e223f6c069b8e1a7ecd79b0a5ddd43"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c0b41e2e19b08735b6d423daf9860b5a71d8e6b9f5ec98067088e17885aa1799"
     }
   }
