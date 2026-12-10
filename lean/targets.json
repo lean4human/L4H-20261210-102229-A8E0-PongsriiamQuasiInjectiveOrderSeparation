@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-102229-A8E0-PongsriiamQuasiInjectiveOrderSeparation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $f:\\mathbb{Z}_{>0}\\to\\mathbb{Z}_{>0}$, and write $f^{\\circ k}$ for the $k$-fold iterate of $f$. For a positive integer $\\ell$, say that $f$ is quasi-injective of order $\\ell$ if, for every integer $k$ with $1\\le k\\le\\ell$ and all positive integers $a,b$, the equality $f^{\\circ k}(an)=f^{\\circ k}(bn)$ for every positive integer $n$ implies $a=b$.\n\nFor every integer $m\\ge2$, does there exist such a function $f$ that is quasi-injective of order $m-1$ and fails to be quasi-injective of order $m$?",
+          "title": "Pongsriiam’s Question 17 on separating consecutive orders of quasi-injectivity",
+          "value": "The question asks whether the hierarchy of quasi-injectivity by order is strict at every step."
+        },
+        "zh": {
+          "statement": "设 $f:\\mathbb{Z}_{>0}\\to\\mathbb{Z}_{>0}$，记 $f^{\\circ k}$ 为 $f$ 的第 $k$ 次迭代。对正整数 $\\ell$，如果对每个满足 $1\\le k\\le\\ell$ 的整数 $k$ 及任意正整数 $a,b$，只要对所有正整数 $n$ 都有 $f^{\\circ k}(an)=f^{\\circ k}(bn)$，就能推出 $a=b$，则称 $f$ 具有 $\\ell$ 阶拟单射性。\n\n对每个整数 $m\\ge2$，是否存在这样的函数 $f$，具有 $m-1$ 阶拟单射性，且不具有 $m$ 阶拟单射性？",
+          "title": "Pongsriiam 关于区分相邻两阶拟单射性的第 17 问",
+          "value": "本题考察拟单射性按阶数形成的层级是否在每个相邻阶之间都严格递降。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Prapanpong Pongsriiam"
+        ],
+        "locator": "Article 21.10.1, Section 4, Question 17, printed and PDF page 11. Section 1, Definition 1 and the paragraph following equation (1), printed and PDF page 2.",
+        "path": "README.md",
+        "prior_credit": "Prapanpong Pongsriiam posed Question 17 in the 2021 journal article. The cited TrureTuring theorem answers it affirmatively for every integer $m\\ge2$.",
+        "revision": "4d953a0c00ae8f624df1dc9d5c7446a7fbf0e2cf",
+        "sha256": "867cc08b610bd853864cd34945639addf0e223f6c069b8e1a7ecd79b0a5ddd43"
+      },
+      "state": "preparing",
+      "target_digest": "c0b41e2e19b08735b6d423daf9860b5a71d8e6b9f5ec98067088e17885aa1799"
+    }
+  }
 }
