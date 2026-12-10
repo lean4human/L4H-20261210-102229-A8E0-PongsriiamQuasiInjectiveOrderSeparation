@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value at zero is unrestricted. No tested iterate encounters zero because the input and every intermediate value are positive.",
+      "clause": "domain-and-iteration",
+      "conclusion": "Positive products stay positive through each iterate of the same function, so restriction to the intended domain is well defined.",
+      "definitions": "The paper takes N to be the positive integers and f^(k) to mean k-fold composition. Lean uses f^[k] in the order predicate.",
+      "dependencies": "Section 1, Definition 1 and the paragraph after equation (1) on page 2 supply the domain convention and composition definition. Mathlib supplies iteration.",
+      "hypotheses": "The witness conjunct ∀ n : ℕ, 1 ≤ n → 1 ≤ f n makes the restriction of f a positive-integer self-map.",
+      "nonvacuity": "Positive self-maps exist, for example the identity. Any such map extends to ℕ by choosing a value at zero, so the representation imposes no extra constraint.",
+      "quantifiers": "For every m at least two a separate witness f is permitted, with positivity required for every positive input n.",
+      "scope_and_credit": "The self-map in Question 17 and the composition convention are from Prapanpong Pongsriiam, Journal of Integer Sequences 24 (2021), Article 21.10.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints k=1 and k=l are included, and the inputs a=1, b=1 and n=1 are allowed. Zero is excluded by the explicit bounds.",
+      "clause": "order-definition",
+      "conclusion": "The implication concludes a = b from agreement on all positive multiples. The universal n occurs inside the antecedent, matching the source.",
+      "definitions": "The source condition in equation (1) compares k-fold compositions at the multiples an and bn. Lean writes these as f^[k] (a * n) and f^[k] (b * n).",
+      "dependencies": "The order predicate uses Definition 1 and equation (1) on page 2, natural-number multiplication and Mathlib iteration. The upstream definition is textually identical after renaming.",
+      "hypotheses": "The exact hypotheses are 1 ≤ k, k ≤ l, positive a and b, and equality of the iterates for all n satisfying 1 ≤ n.",
+      "nonvacuity": "For positive l the iteration range contains one. Positive comparison inputs and multipliers exist, and the implication can fail for a non-quasi-injective function.",
+      "quantifiers": "For a fixed positive order l, every k from one through l and every positive a and b is quantified universally. Each positive n is universal within the premise.",
+      "scope_and_credit": "Pongsriiam defines the order predicate for positive-integer self-maps. The first sentence of Definition 1 also treats complex-valued quasi-injective functions, outside this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Although the helper has a value at l=0, neither use in the challenge has order zero. For m=2 the lower order is exactly one.",
+      "clause": "positive-assumptions",
+      "conclusion": "The assumptions restrict the admissible maps and indices and preserve the implication concluding a=b whenever all positive multiples agree.",
+      "definitions": "Lean natural numbers include zero, and the explicit inequalities select the positive integers. The witness positivity conjunct in the target implements the codomain convention.",
+      "dependencies": "The paper explicitly defines N as positive integers immediately after equation (1). Its own use of N0 for nonnegative integers confirms the distinction.",
+      "hypotheses": "The definition bounds a, b, n and k explicitly. The outer m≥2 guarantees positivity of both orders m−1 and m.",
+      "nonvacuity": "The assumptions admit the identity map and ensure every inspected order has an iteration index k=1. The positive-domain restriction is substantive.",
+      "quantifiers": "The positivity assumptions apply to the iteration indices, the order and all comparison inputs. The outer witness is chosen once for each m.",
+      "scope_and_credit": "Question 17 permits arbitrary positive self-maps. The target has no additional requirement of multiplicativity, additivity, injectivity or surjectivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case m=2 is included. Since every k<m already satisfies the lower-order predicate, the failed order-m predicate concerns the new iterate m.",
+      "clause": "separation",
+      "conclusion": "The affirmative answer requires the conjunction of quasi-injectivity of order m−1 and failure of order m, exactly the last two conjuncts of the target.",
+      "definitions": "Both conditions invoke the same Definition 1 order predicate. Natural subtraction m−1 agrees with the positive predecessor because m≥2.",
+      "dependencies": "Question 17 in Section 4 on page 11 uses Definition 1 and the paragraph following equation (1), page 2. The existing fixed upstream theorem proves precisely the expanded claim.",
+      "hypotheses": "The only outer bound is 2 ≤ m. The witness preserves positivity and satisfies the order condition for all iterates up through m−1.",
+      "nonvacuity": "The domain contains every m from two onward; the lower condition requires genuine quasi-injectivity and the upper negation requires genuine failure for that same function.",
+      "quantifiers": "The universal quantifier over m≥2 comes before the existential function. The same f satisfies positivity, the lower-order predicate and the negated upper-order predicate.",
+      "scope_and_credit": "Pongsriiam posed Question 17 as open on November 8, 2021. TrureTuring supplies the affirmative formal proof at the fixed revision. The other numbered questions have distinct scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "12675beb3a6c616501a5a568dac07707d9d9edd1c182d383b421dc8aa0bced0b",
+  "repository": "lean4human/L4H-20261210-102229-A8E0-PongsriiamQuasiInjectiveOrderSeparation",
+  "reviewer_operation": "site-review-cOWBflIhFsL1JxptKOn3wtR5YaYJhEKpUDxpCGuZnWA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete Question 17 in Section 4, page 11 of Article 21.10.1 was checked with Definition 1, equation (1) and the positive-integer convention on page 2. The frozen manuscript and target retain the universal m≥2, one positive self-map witness, every allowed iteration index, all positive comparison inputs, the universal multiplier premise and both opposing order conditions. The decoded translations agree with these obligations. Question 17 has no further independent subquestion, and the neighboring numbered questions do not impose additional requirements. The fixed upstream result proves the identical expanded claim.",
+  "source_digest": "867cc08b610bd853864cd34945639addf0e223f6c069b8e1a7ecd79b0a5ddd43",
+  "target_id": "proposition"
+}

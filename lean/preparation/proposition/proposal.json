@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f:\\mathbb{Z}_{>0}\\to\\mathbb{Z}_{>0}$, and write $f^{\\circ k}$ for the $k$-fold iterate of $f$.",
+      "id": "domain-and-iteration",
+      "lean_fragment": "∃ f : ℕ → ℕ, (∀ n : ℕ, 1 ≤ n → 1 ≤ f n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $\\ell$, say that $f$ is quasi-injective of order $\\ell$ if, for every integer $k$ with $1\\le k\\le\\ell$ and all positive integers $a,b$, the equality $f^{\\circ k}(an)=f^{\\circ k}(bn)$ for every positive integer $n$ implies $a=b$.",
+      "id": "order-definition",
+      "lean_fragment": "def pongsriiamQuasiInjectiveOfOrder (f : ℕ → ℕ) (l : ℕ) : Prop :=\n  ∀ k : ℕ, 1 ≤ k → k ≤ l → ∀ a b : ℕ, 1 ≤ a → 1 ≤ b →\n    (∀ n : ℕ, 1 ≤ n → f^[k] (a * n) = f^[k] (b * n)) → a = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The function is an arbitrary self-map of the positive integers. The orders and iteration indices are positive integers.",
+      "id": "positive-assumptions",
+      "lean_fragment": "  ∀ k : ℕ, 1 ≤ k → k ≤ l → ∀ a b : ℕ, 1 ≤ a → 1 ≤ b →\n    (∀ n : ℕ, 1 ≤ n → f^[k] (a * n) = f^[k] (b * n)) → a = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $m\\ge2$, does there exist such a function $f$ that is quasi-injective of order $m-1$ and fails to be quasi-injective of order $m$?",
+      "id": "separation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → ∃ f : ℕ → ℕ, (∀ n : ℕ, 1 ≤ n → 1 ≤ f n) ∧\n    pongsriiamQuasiInjectiveOfOrder f (m - 1) ∧ ¬ pongsriiamQuasiInjectiveOfOrder f m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d953a0c00ae8f624df1dc9d5c7446a7fbf0e2cf",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the complete affirmative answer for every m at least two by requiring one positive-integer self-map separating the two adjacent orders.",
+      "credit": "Prapanpong Pongsriiam posed Question 17 in Journal of Integer Sequences 24 (2021), Article 21.10.1, Section 4, page 11. The full affirmative formal proof is credited to TrureTuring at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The conditions of quasi-injectivity are nested as the order increases. Question 17 asks whether the inclusion at every consecutive pair of orders is strict.",
+      "statement": "Let $f:\\mathbb{Z}_{>0}\\to\\mathbb{Z}_{>0}$, and write $f^{\\circ k}$ for the $k$-fold iterate of $f$. For a positive integer $\\ell$, say that $f$ is quasi-injective of order $\\ell$ if, for every integer $k$ with $1\\le k\\le\\ell$ and all positive integers $a,b$, the equality $f^{\\circ k}(an)=f^{\\circ k}(bn)$ for every positive integer $n$ implies $a=b$.\n\nFor every integer $m\\ge2$, does there exist such a function $f$ that is quasi-injective of order $m-1$ and fails to be quasi-injective of order $m$?",
+      "title": "Pongsriiam’s Question 17 on separating consecutive orders of quasi-injectivity"
+    },
+    "zh": {
+      "contribution": "冻结命题完整形式化该问的肯定答案，即每个不小于二的整数阶数都有一个正整数自映射满足低一阶拟单射性，并在下一阶失效。",
+      "credit": "Prapanpong Pongsriiam 在 2021 年发表于 Journal of Integer Sequences 的文章 21.10.1 第 4 节第 11 页提出第 17 问。完整肯定答案的形式化证明归功于 TrureTuring 固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "拟单射性的阶数越高，条件越强。第 17 问考察相邻两阶形成的包含关系是否在每一步都严格。",
+      "statement": "设 $f:\\mathbb{Z}_{>0}\\to\\mathbb{Z}_{>0}$，记 $f^{\\circ k}$ 为 $f$ 的第 $k$ 次迭代。对正整数 $\\ell$，如果对每个满足 $1\\le k\\le\\ell$ 的整数 $k$ 及任意正整数 $a,b$，只要对所有正整数 $n$ 都有 $f^{\\circ k}(an)=f^{\\circ k}(bn)$，就能推出 $a=b$，则称 $f$ 具有 $\\ell$ 阶拟单射性。\n\n对每个整数 $m\\ge2$，是否存在这样的函数 $f$，具有 $m-1$ 阶拟单射性，且不具有 $m$ 阶拟单射性？",
+      "title": "Pongsriiam 关于区分相邻两阶拟单射性的第 17 问"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102229-A8E0-PongsriiamQuasiInjectiveOrderSeparation",
+  "review_scope": {
+    "boundary_cases": "The endpoint m=2, both bounds on k, and inputs equal to one are included. Positive inputs and their iterates are unaffected by the arbitrary extension at zero.",
+    "correspondence": {
+      "conclusion": "For every allowed m the same witness satisfies the order m−1 predicate and the negation of order m. This fixes the affirmative answer to Question 17.",
+      "correspondence": "The four clauses account for the positive self-map, iteration, order predicate, positivity conventions and complete question. The decoded English and Chinese statements express the same mathematics.",
+      "definitions": "Definition 1 and equation (1), page 2, quantify each positive iterate up to the order. Mathlib function iteration f^[k] implements the k-fold composition.",
+      "hypotheses": "The outer order is at least two. The function preserves positivity, and each comparison uses positive a, b, n and iteration index k at most the chosen order.",
+      "reviewer": "site-review-cOWBflIhFsL1JxptKOn3wtR5YaYJhEKpUDxpCGuZnWA",
+      "scope": "The original open question is from Pongsriiam’s 2021 publication. The fixed TrureTuring result supplies the full affirmative solution. Questions 16 and 18–20 concern distinct problems.",
+      "source_statement": "Section 4, Question 17, page 11 asks whether each m≥2 admits a positive-integer self-map that is quasi-injective of order m−1 but fails order m."
+    },
+    "dependencies": "The relevant source is Definition 1, equation (1) and the convention after it, page 2, and Question 17, page 11. The target imports only Mathlib and the separate proof citation uses the fixed upstream theorem.",
+    "domains": "The original N means positive integers. Lean uses ℕ with explicit positive bounds and a positivity-preserving witness, realizing the same function domain and codomain.",
+    "nonvacuity": "Every m≥2 has a nonempty lower iteration interval containing one. Positive self-maps exist and the order conditions impose substantive assertions on one witness.",
+    "preparer": "site-publication-4d953a0c00ae8f624df1dc9d5c7446a7fbf0e2cf",
+    "reviewer": "site-review-cOWBflIhFsL1JxptKOn3wtR5YaYJhEKpUDxpCGuZnWA",
+    "source_sha256": "867cc08b610bd853864cd34945639addf0e223f6c069b8e1a7ecd79b0a5ddd43",
+    "target_digest": "c0b41e2e19b08735b6d423daf9860b5a71d8e6b9f5ec98067088e17885aa1799"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Prapanpong Pongsriiam"
+    ],
+    "locator": "Article 21.10.1, Section 4, Question 17, printed and PDF page 11. Section 1, Definition 1 and the paragraph following equation (1), printed and PDF page 2.",
+    "path": "README.md",
+    "prior_credit": "Prapanpong Pongsriiam posed Question 17 in the 2021 journal article. The cited TrureTuring theorem answers it affirmatively for every integer $m\\ge2$.",
+    "revision": "4d953a0c00ae8f624df1dc9d5c7446a7fbf0e2cf",
+    "sha256": "867cc08b610bd853864cd34945639addf0e223f6c069b8e1a7ecd79b0a5ddd43"
+  },
+  "source_digest": "867cc08b610bd853864cd34945639addf0e223f6c069b8e1a7ecd79b0a5ddd43",
+  "sources": {
+    "README.md": {
+      "sha256": "867cc08b610bd853864cd34945639addf0e223f6c069b8e1a7ecd79b0a5ddd43"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Pongsriiam's Definition 1, with the positive inputs represented in ℕ. -/\ndef pongsriiamQuasiInjectiveOfOrder (f : ℕ → ℕ) (l : ℕ) : Prop :=\n  ∀ k : ℕ, 1 ≤ k → k ≤ l → ∀ a b : ℕ, 1 ≤ a → 1 ≤ b →\n    (∀ n : ℕ, 1 ≤ n → f^[k] (a * n) = f^[k] (b * n)) → a = b\n\n/-- Pongsriiam, Question 17. Positivity expresses that f maps positive integers to positive integers. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → ∃ f : ℕ → ℕ, (∀ n : ℕ, 1 ≤ n → 1 ≤ f n) ∧\n    pongsriiamQuasiInjectiveOfOrder f (m - 1) ∧ ¬ pongsriiamQuasiInjectiveOfOrder f m\n",
+    "state": "preparing",
+    "target_digest": "c0b41e2e19b08735b6d423daf9860b5a71d8e6b9f5ec98067088e17885aa1799"
+  },
+  "target_id": "proposition"
+}
